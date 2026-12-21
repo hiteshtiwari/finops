@@ -1,5 +1,10 @@
 ﻿# finOps
 
+[![CI](https://github.com/hiteshtiwari/finops/actions/workflows/ci.yml/badge.svg)](https://github.com/hiteshtiwari/finops/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Python](https://img.shields.io/badge/python-3.12%2B-blue)
+![React](https://img.shields.io/badge/react-18-61dafb)
+
 Azure daily cost analytics. It loads daily costs for every subscription, shows them in a comparison dashboard, attributes Data Factory cost to pipelines and activities, and includes a Claude agent that explains cost hikes by business vertical, tenant, subscription, service or any tag.
 
 ## Features
@@ -114,6 +119,12 @@ cd backend
 .\.venv\Scripts\ruff check . --exclude .venv
 ```
 `.github/workflows/ci.yml` runs the same checks, builds the dashboard and builds the Docker image.
+
+## Contributing
+Issues and pull requests are welcome. Run the tests and lint (see above) before opening a pull request, and use `/review` in Claude Code to check changes against the project rules. Never commit `.env` or any cost data.
+
+## License
+[MIT](LICENSE)
 
 ## Reviewing code and docs
 The `finops-reviewer` agent reviews the code and the Markdown against this project's rules (cost correctness, security, production readiness, doc accuracy). In Claude Code, run `/review` for the whole repo, `/review docs` for Markdown only, or `/review backend/finops/analytics.py` for one file. It reports findings and never edits files.
