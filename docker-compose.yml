@@ -1,0 +1,24 @@
+# docker compose up -d --build      -> http://localhost:8000
+# Reads settings from .env (copy .env.example). Data persists in the "finops-data" volume.
+services:
+  finops:
+    build: .
+    image: finops:latest
+    env_file: .env
+    environment:
+      APP_ENV: production            # refuses to start without APP_PASSWORD
+      HOST: 0.0.0.0
+      DB_PATH: /data/finops.db
+      BACKUP_DIR: /data/backups
+      SCHEDULER_ENABLED: "true"      # daily ingest runs inside the container
+    ports:
+      - "${PORT:-8000}:8000"
+    volumes:
+      - finops-data:/data
+    restart: unless-stopped
+    read_only: true                  # only /data and /tmp are writable
+    tmpfs:
+      - /tmp
+
+volumes:
+  finops-data:
