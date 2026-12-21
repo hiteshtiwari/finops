@@ -11,3 +11,4 @@ backend/logs/
 frontend/node_modules/
 frontend/dist/
 deploy/finops-webapp.zip
+Dashboard-images/

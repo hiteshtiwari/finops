@@ -7,6 +7,24 @@
 
 Azure daily cost analytics. It loads daily costs for every subscription, shows them in a comparison dashboard, attributes Data Factory cost to pipelines and activities, and includes a Claude agent that explains cost hikes by business vertical, tenant, subscription, service or any tag.
 
+## Screenshots
+Filters: vertical, tenant, subscription, service, currency, range, granularity and any tag.
+
+![Dashboard filters](docs/images/filters.png)
+
+Daily spend, change against the previous period and active hikes.
+
+![Daily cost by service](docs/images/daily-cost.png)
+
+Top services for the period, and a period-over-period comparison.
+
+![Top services](docs/images/top-services.png)
+![Period comparison](docs/images/period-comparison.png)
+
+Cost hikes by vertical and service: today, against yesterday, against last week, and 7 days against the prior 7.
+
+![Cost hikes](docs/images/cost-hikes.png)
+
 ## Features
 - Daily Azure cost per subscription, service, resource and any resource tag, loaded incrementally (complete D-1 days only).
 - Every cost kept in the billing currency and in USD.
